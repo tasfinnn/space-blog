@@ -1,0 +1,502 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <!-- ============================================
+       HEAD SECTION
+       Nothing here is visible on the page.
+       It's instructions FOR the browser.
+       ============================================ -->
+
+  <!-- Tells browser this is HTML5 -->
+  <meta charset="UTF-8" />
+
+  <!-- Makes it look good on mobile too -->
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+  <!-- The title shown on browser tab — change this! -->
+  <title>Space & Beyond</title>
+
+  <!-- Loads your Google Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Lora:ital,wght@0,400;0,500;1,400&display=swap" rel="stylesheet"/>
+
+  <!-- Connects this HTML file to your style.css -->
+  <link rel="stylesheet" href="style.css"/>
+
+</head>
+
+<body>
+
+  <!-- ============================================
+       EVERYTHING VISIBLE GOES HERE
+       We will build section by section below
+       ============================================ -->
+<!-- ============================================
+       NAVIGATION BAR
+       Change the blog name and links here
+       ============================================ -->
+  <nav>
+
+    <!-- Your blog name — change "Space & Beyond" to anything you like -->
+    <a href="index.html" class="nav-logo">Space & Beyond</a>
+
+    <!-- Navigation links -->
+    <ul class="nav-links">
+      <li><a href="#topics">Topics</a></li>
+      <li><a href="#blog">Blog</a></li>
+      <li><a href="#about">About</a></li>
+    </ul>
+
+    <!-- Language toggle buttons -->
+    <div class="lang-toggle">
+      <button onclick="setLang('en')" id="btn-en" class="lang-btn active">EN</button>
+      <button onclick="setLang('it')" id="btn-it" class="lang-btn">IT</button>
+    </div>
+
+  </nav>
+  <!-- ============================================
+       HERO SECTION
+       The big dramatic intro at the top
+       Change the title and subtitle text here
+       ============================================ -->
+  <section class="hero">
+
+    <!-- Small label above the title -->
+    <p class="hero-tag">
+      <span class="en">✦ Exploring the Universe</span>
+      <span class="it">✦ Esplorando l'Universo</span>
+    </p>
+
+    <!-- Main big title — change this text freely -->
+    <h1 class="hero-title">
+      <span class="en">The Universe<br>is Waiting<br><em>to be Explored</em></span>
+      <span class="it">L'Universo<br>ci Aspetta<br><em>da Esplorare</em></span>
+    </h1>
+
+    <!-- Subtitle paragraph -->
+    <p class="hero-sub">
+      <span class="en">A student blog about space exploration, astrophysics and the technology pushing humanity beyond Earth.</span>
+      <span class="it">Un blog studentesco sull'esplorazione spaziale, l'astrofisica e la tecnologia che spinge l'umanità oltre la Terra.</span>
+    </p>
+
+    <!-- Button that scrolls to blog -->
+    <a href="#blog" class="hero-btn">
+      <span class="en">Read the Blog ↓</span>
+      <span class="it">Leggi il Blog ↓</span>
+    </a>
+
+  </section>
+  <!-- ============================================
+       TOPICS / CATEGORIES SECTION
+       Add or remove topic cards here freely
+       ============================================ -->
+  <section class="topics" id="topics">
+
+    <!-- Section heading -->
+    <div class="section-head">
+      <p class="section-label">
+        <span class="en">Explore by Topic</span>
+        <span class="it">Esplora per Argomento</span>
+      </p>
+      <h2 class="section-title">
+        <span class="en">What are you curious about?</span>
+        <span class="it">Cosa ti incuriosisce?</span>
+      </h2>
+    </div>
+
+    <!-- Topic cards grid -->
+    <div class="topics-grid">
+
+      <!-- Topic 1 — James Webb -->
+      <a href="article1.html" class="topic-card">
+        <span class="topic-icon">🔭</span>
+        <h3 class="en">James Webb Telescope</h3>
+        <h3 class="it">Telescopio James Webb</h3>
+        <p class="en">Seeing the universe's first light</p>
+        <p class="it">Vedere la prima luce dell'universo</p>
+      </a>
+
+      <!-- Topic 2 — Mars Rovers -->
+      <a href="article2.html" class="topic-card">
+        <span class="topic-icon">🤖</span>
+        <h3 class="en">Mars Rovers</h3>
+        <h3 class="it">Rover su Marte</h3>
+        <p class="en">Curiosity & Perseverance on the red planet</p>
+        <p class="it">Curiosity & Perseverance sul pianeta rosso</p>
+      </a>
+
+      <!-- Topic 3 — Black Holes -->
+      <a href="article3.html" class="topic-card">
+        <span class="topic-icon">🌑</span>
+        <h3 class="en">Black Holes</h3>
+        <h3 class="it">Buchi Neri</h3>
+        <p class="en">The universe's most extreme objects</p>
+        <p class="it">Gli oggetti più estremi dell'universo</p>
+      </a>
+
+      <!-- Topic 4 — Exoplanets -->
+      <a href="article4.html" class="topic-card">
+        <span class="topic-icon">🪐</span>
+        <h3 class="en">Exoplanets</h3>
+        <h3 class="it">Esopianeti</h3>
+        <p class="en">Searching for Earth-like worlds</p>
+        <p class="it">Alla ricerca di mondi simili alla Terra</p>
+      </a>
+
+      <!-- Topic 5 — SpaceX -->
+      <a href="article5.html" class="topic-card">
+        <span class="topic-icon">🚀</span>
+        <h3 class="en">SpaceX</h3>
+        <h3 class="it">SpaceX</h3>
+        <p class="en">The new era of private space travel</p>
+        <p class="it">La nuova era del viaggio spaziale privato</p>
+      </a>
+
+      <!-- Topic 6 — Dark Matter -->
+      <a href="article6.html" class="topic-card">
+        <span class="topic-icon">🌌</span>
+        <h3 class="en">Dark Matter & Energy</h3>
+        <h3 class="it">Materia & Energia Oscura</h3>
+        <p class="en">The universe's biggest mystery</p>
+        <p class="it">Il più grande mistero dell'universo</p>
+      </a>
+
+    </div>
+  </section>
+
+  <!-- ============================================
+       BLOG SECTION
+       Main page article preview cards
+       Change titles and descriptions here
+       ============================================ -->
+  <section class="blog" id="blog">
+
+    <!-- Section heading -->
+    <div class="section-head">
+      <p class="section-label">
+        <span class="en">Latest Articles</span>
+        <span class="it">Ultimi Articoli</span>
+      </p>
+      <h2 class="section-title">
+        <span class="en">From the Blog</span>
+        <span class="it">Dal Blog</span>
+      </h2>
+    </div>
+
+    <!-- Articles grid -->
+    <div class="blog-grid">
+
+      <!-- Article 1 — James Webb -->
+      <a href="article1.html" class="blog-card">
+        <!-- Image at top of card -->
+        <div class="blog-card-img">
+          <img src="images/webb.png" alt="James Webb Space Telescope"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Telescope</span>
+          <h3>
+            <span class="en">James Webb: Seeing the Universe's First Light</span>
+            <span class="it">James Webb: La Prima Luce dell'Universo</span>
+          </h3>
+          <p>
+            <span class="en">How a golden mirror changed everything we know about the early universe — and what it has revealed so far.</span>
+            <span class="it">Come uno specchio dorato ha cambiato tutto ciò che sapevamo sull'universo primordiale.</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 2 — Mars Rovers -->
+      <a href="article2.html" class="blog-card">
+        <div class="blog-card-img">
+          <img src="images/mars.png" alt="Mars Rover"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Mars</span>
+          <h3>
+            <span class="en">Mars Rovers: Robots Conquering the Red Planet</span>
+            <span class="it">Rover su Marte: Robot alla Conquista del Pianeta Rosso</span>
+          </h3>
+          <p>
+            <span class="en">Curiosity and Perseverance have transformed our understanding of Mars — here is what they found.</span>
+            <span class="it">Curiosity e Perseverance hanno trasformato la nostra comprensione di Marte.</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 3 — Black Holes -->
+      <a href="article3.html" class="blog-card">
+        <div class="blog-card-img">
+          <img src="images/blackhole.png" alt="Black Hole"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Astrophysics</span>
+          <h3>
+            <span class="en">Black Holes: The Universe's Most Extreme Objects</span>
+            <span class="it">Buchi Neri: Gli Oggetti più Estremi dell'Universo</span>
+          </h3>
+          <p>
+            <span class="en">From Einstein's equations to the first real photograph — everything we know about black holes.</span>
+            <span class="it">Dalle equazioni di Einstein alla prima fotografia reale — tutto quello che sappiamo sui buchi neri.</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 4 — Exoplanets -->
+      <a href="article4.html" class="blog-card">
+        <div class="blog-card-img">
+          <img src="images/exoplanet.png" alt="Exoplanet"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Exoplanets</span>
+          <h3>
+            <span class="en">Exoplanets: Are We Alone in the Universe?</span>
+            <span class="it">Esopianeti: Siamo Soli nell'Universo?</span>
+          </h3>
+          <p>
+            <span class="en">Thousands of worlds beyond our solar system have been discovered. Could any of them harbour life?</span>
+            <span class="it">Migliaia di mondi oltre il nostro sistema solare sono stati scoperti. Potrebbero ospitare vita?</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 5 — SpaceX -->
+      <a href="article5.html" class="blog-card">
+        <div class="blog-card-img">
+          <img src="images/spacex.png" alt="SpaceX Rocket"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">SpaceX</span>
+          <h3>
+            <span class="en">SpaceX: How a Private Company Changed Space Forever</span>
+            <span class="it">SpaceX: Come un'Azienda Privata ha Cambiato lo Spazio</span>
+          </h3>
+          <p>
+            <span class="en">Reusable rockets, Starlink, and the mission to Mars — the story of the most ambitious company on Earth.</span>
+            <span class="it">Razzi riutilizzabili, Starlink e la missione su Marte — la storia dell'azienda più ambiziosa della Terra.</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+      <!-- Article 6 — Dark Matter -->
+      <a href="article6.html" class="blog-card">
+        <div class="blog-card-img">
+          <img src="images/darkmatter.png" alt="Dark Matter"/>
+        </div>
+        <div class="blog-card-body">
+          <span class="blog-tag">Mystery</span>
+          <h3>
+            <span class="en">Dark Matter & Energy: The Universe's Biggest Mystery</span>
+            <span class="it">Materia ed Energia Oscura: Il Mistero più Grande</span>
+          </h3>
+          <p>
+            <span class="en">95% of the universe is made of something we cannot see or detect. What do we actually know about it?</span>
+            <span class="it">Il 95% dell'universo è fatto di qualcosa che non possiamo vedere. Cosa sappiamo davvero?</span>
+          </p>
+          <span class="blog-read">
+            <span class="en">Read article →</span>
+            <span class="it">Leggi l'articolo →</span>
+          </span>
+        </div>
+      </a>
+
+    </div>
+  </section>
+<!-- ============================================
+       ABOUT ME SECTION
+       Change NAME to your real name
+       Change the text freely anytime
+       ============================================ -->
+  <section class="about" id="about">
+
+    <!-- Left side — text -->
+    <div class="about-text">
+
+      <p class="section-label">
+        <span class="en">About Me</span>
+        <span class="it">Chi Sono</span>
+      </p>
+
+      <h2 class="section-title">
+        <span class="en">Hi, I'm <span class="highlight">TASFIN HOSSAIN</span></span>
+        <span class="it">Ciao, sono <span class="highlight">TASFIN HOSSAIN</span></span>
+      </h2>
+
+      <p class="about-para">
+        <span class="en">I am a 3rd year student at ITI P. Hensemberger, indirizzo Informatica. I have always been deeply curious about science, space and technology — three worlds that in my opinion are inseparable from each other.</span>
+        <span class="it">Sono uno studente del 3° anno dell'ITI P. Hensemberger, indirizzo Informatica. Ho sempre avuto una grande curiosità per la scienza, lo spazio e la tecnologia — tre mondi che secondo me sono inseparabili l'uno dall'altro.</span>
+      </p>
+
+      <p class="about-para">
+        <span class="en">The universe has always fascinated me — its scale, its mysteries, and the incredible technology humanity builds just to understand a tiny part of it. This blog is my way of exploring that curiosity and pushing my own abilities further.</span>
+        <span class="it">L'universo mi ha sempre affascinato — la sua scala, i suoi misteri e la tecnologia incredibile che l'umanità costruisce solo per capirne una piccola parte. Questo blog è il mio modo di esplorare quella curiosità e di spingere le mie capacità sempre più in là.</span>
+      </p>
+
+      <p class="about-para">
+        <span class="en">Alongside my studies, I completed an online certification in Graphic Design and Digital Marketing — an experience that helped me understand the digital world from a creative perspective as well.</span>
+        <span class="it">Parallelamente agli studi, ho completato una certificazione online in Grafica Digitale e Digital Marketing — un'esperienza che mi ha aiutato a comprendere il mondo digitale anche da una prospettiva creativa.</span>
+      </p>
+
+      <!-- Skills tags -->
+      <div class="about-tags">
+        <span class="tag">HTML & CSS</span>
+        <span class="tag">Informatica</span>
+        <span class="tag">Graphic Design</span>
+        <span class="tag">Digital Marketing</span>
+        <span class="tag">Astrophysics</span>
+        <span class="tag">Space Exploration</span>
+      </div>
+
+    </div>
+
+    <!-- Right side — info card -->
+    <div class="about-card">
+
+      <div class="about-card-title">
+        <span class="en">// Quick Info</span>
+        <span class="it">// Info Rapide</span>
+      </div>
+
+      <div class="timeline">
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>
+              <span class="en">Name</span>
+              <span class="it">Name</span>
+            </strong>
+            <span>TASFIN HOSSAIN</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>
+              <span class="en">School</span>
+              <span class="it">Scuola</span>
+            </strong>
+            <span>ITI P. Hensemberger</span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>
+              <span class="en">Year</span>
+              <span class="it">Anno</span>
+            </strong>
+            <span>
+              <span class="en">3rd year — Informatica</span>
+              <span class="it">3° Superiore — Informatica</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>
+              <span class="en">Certification</span>
+              <span class="it">Certificazione</span>
+            </strong>
+            <span>
+              <span class="en">Graphic Design & Digital Marketing</span>
+              <span class="it">Grafica Digitale & Digital Marketing</span>
+            </span>
+          </div>
+        </div>
+
+        <div class="timeline-item">
+          <div class="timeline-dot"></div>
+          <div class="timeline-content">
+            <strong>
+              <span class="en">Interests</span>
+              <span class="it">Interessi</span>
+            </strong>
+            <span>
+              <span class="en">Space, Science, Technology</span>
+              <span class="it">Spazio, Scienza, Tecnologia</span>
+            </span>
+          </div>
+        </div>
+
+      </div>
+    </div>
+
+  </section>
+
+  <!-- ============================================
+       FOOTER
+       Change the blog name and year freely
+       ============================================ -->
+  <footer>
+
+    <!-- Left side — blog name -->
+    <p class="footer-logo">Space & Beyond</p>
+
+    <!-- Middle — short description -->
+    <p class="footer-mid">
+      <span class="en">A student blog about space, science & technology</span>
+      <span class="it">Un blog studentesco su spazio, scienza e tecnologia</span>
+    </p>
+
+    <!-- Right side — credit -->
+    <p class="footer-credit">
+      <span class="en">Built with HTML & CSS · 2025</span>
+      <span class="it">Realizzato con HTML & CSS · 2025</span>
+    </p>
+
+  </footer>
+
+  <!-- ============================================
+       JAVASCRIPT
+       Paste all JS here at the bottom
+       ============================================ -->
+  <script>
+
+    // ── LANGUAGE TOGGLE ──
+    // This function runs when you click EN or IT button
+    function setLang(lang) {
+
+      if (lang === 'it') {
+        // Add Italian class to body
+        document.body.classList.add('lang-it');
+        // Make IT button active
+        document.getElementById('btn-it').classList.add('active');
+        document.getElementById('btn-en').classList.remove('active');
+      } else {
+        // Remove Italian class — goes back to English
+        document.body.classList.remove('lang-it');
+        // Make EN button active
+        document.getElementById('btn-en').classList.add('active');
+        document.getElementById('btn-it').classList.remove('active');
+      }
+
+    }
+
+  </script>
+</body>
+
+</html>

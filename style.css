@@ -1,0 +1,737 @@
+/* ============================================
+   SPACE BLOG — STYLE.CSS
+   This is your control center.
+   Change values here to modify the whole site.
+   ============================================ */
+
+/* ── YOUR MAIN SETTINGS ── 
+   Change these to restyle everything instantly */
+:root {
+  /* COLORS */
+  --bg:            #05040f;    /* main background — very dark */
+  --surface:       #0d0b1e;    /* cards & sections background */
+  --surface2:      #13102a;    /* slightly lighter surface */
+  --purple:        #3b82f6;    /* main accent — electric blue */
+  --purple-dim:    rgba(59, 130, 246, 0.15); /* purple but transparent */
+  --gold:          #f59e0b;    /* second accent — star gold */
+  --gold-dim:      rgba(245, 158, 11, 0.15); /* gold but transparent */
+  --white:         #f0eeff;    /* main text color */
+  --muted:         #7c6fa0;    /* secondary text — less important */
+  --border:        rgba(59, 130, 246, 0.2);  /* borders */
+
+  /* FONTS */
+  --font-head: 'Space Grotesk', sans-serif;  /* headings */
+  --font-body: 'Lora', serif;                /* article body */
+
+  /* SIZES — change these to make text bigger/smaller */
+  --text-sm:   0.85rem;
+  --text-base: 1rem;
+  --text-lg:   1.2rem;
+  --text-xl:   1.5rem;
+  --text-2xl:  2rem;
+  --text-hero: clamp(3rem, 7vw, 6rem); /* hero title — auto scales */
+
+}
+/* ============================================
+   GENERAL RESET & BASE STYLES
+   This removes default browser styling
+   that would mess up our design
+   ============================================ */
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  background-color: var(--bg);
+  color: var(--white);
+  font-family: var(--font-body);
+  font-size: var(--text-base);
+  line-height: 1.7;
+}
+
+/* Smooth scrolling when clicking nav links */
+html {
+  scroll-behavior: smooth;
+}
+
+/* ============================================
+   NAVIGATION BAR
+   ============================================ */
+
+nav {
+  /* Sticks to top when you scroll */
+  position: sticky;
+  top: 0;
+  z-index: 100;
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+
+  padding: 0 5%;
+  height: 70px;
+
+  /* Slightly transparent dark background */
+  background: rgba(5, 4, 15, 0.9);
+  backdrop-filter: blur(12px);
+
+  /* Bottom border line */
+  border-bottom: 1px solid var(--border);
+}
+
+/* Blog name/logo */
+.nav-logo {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--purple);
+  text-decoration: none;
+  letter-spacing: -0.02em;
+}
+
+/* Nav links list */
+.nav-links {
+  display: flex;
+  gap: 2.5rem;
+  list-style: none;
+}
+
+.nav-links a {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-decoration: none;
+  letter-spacing: 0.05em;
+  text-transform: uppercase;
+  transition: color 0.2s;
+}
+
+/* Link color changes on hover */
+.nav-links a:hover {
+  color: var(--purple);
+}
+
+/* Language toggle */
+.lang-toggle {
+  display: flex;
+  border: 1px solid var(--border);
+  border-radius: 6px;
+  overflow: hidden;
+}
+
+.lang-btn {
+  padding: 6px 14px;
+  background: transparent;
+  border: none;
+  color: var(--muted);
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+/* Active language button */
+.lang-btn.active {
+  background: var(--purple-dim);
+  color: var(--purple);
+}
+/* ============================================
+   HERO SECTION
+   ============================================ */
+
+.hero {
+  /* Minimum height — makes it fill the whole screen */
+  min-height: 100vh;
+
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+
+  padding: 8rem 5% 6rem;
+
+  /* Star background effect */
+  background:
+    radial-gradient(ellipse at top left, rgba(168, 85, 247, 0.15) 0%, transparent 60%),
+    radial-gradient(ellipse at bottom right, rgba(245, 158, 11, 0.08) 0%, transparent 60%),
+    var(--bg);
+}
+
+/* Small tag above title */
+.hero-tag {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 2rem;
+}
+
+/* Giant main title */
+.hero-title {
+  font-family: var(--font-head);
+  font-size: var(--text-hero);
+  font-weight: 700;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+  margin-bottom: 2rem;
+
+  /* Gradient text — purple to gold */
+  background: linear-gradient(135deg, var(--white) 40%, var(--purple) 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+/* Italic part of title */
+.hero-title em {
+  color: var(--purple);
+  -webkit-text-fill-color: var(--purple);
+  font-style: italic;
+}
+
+/* Subtitle */
+.hero-sub {
+  font-size: var(--text-lg);
+  color: var(--muted);
+  max-width: 580px;
+  margin-bottom: 3rem;
+  font-weight: 400;
+}
+
+/* Read blog button */
+.hero-btn {
+  display: inline-block;
+  padding: 0.9rem 2.2rem;
+  background: var(--purple-dim);
+  border: 1px solid var(--purple);
+  color: var(--purple);
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  text-decoration: none;
+  border-radius: 4px;
+
+  /* Smooth hover animation */
+  transition: all 0.25s;
+}
+
+/* Button on hover — fills with purple */
+.hero-btn:hover {
+  background: var(--purple);
+  color: var(--bg);
+}
+
+/* ============================================
+   LANGUAGE SYSTEM
+   Controls which language shows/hides
+   ============================================ */
+
+/* By default show English, hide Italian */
+.it { display: none; }
+.en { display: block; }
+
+/* When Italian is active — flip it */
+body.lang-it .it { display: block; }
+body.lang-it .en { display: none; }
+
+/* ============================================
+   TOPICS / CATEGORIES SECTION
+   ============================================ */
+
+.topics {
+  padding: 7rem 5%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+  border-bottom: 1px solid var(--border);
+}
+
+/* Section heading area */
+.section-head {
+  margin-bottom: 4rem;
+}
+
+/* Small label above section title */
+.section-label {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--gold);
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  margin-bottom: 1rem;
+  display: block;
+}
+
+/* Section main title */
+.section-title {
+  font-family: var(--font-head);
+  font-size: var(--text-2xl);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  color: var(--white);
+}
+
+/* Grid of topic cards */
+.topics-grid {
+  display: grid;
+  /* 3 columns on desktop — auto adjusts on mobile */
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 1.5rem;
+}
+
+/* Individual topic card */
+.topic-card {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 2rem;
+
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 8px;
+  text-decoration: none;
+  color: var(--white);
+
+  /* Smooth hover animation */
+  transition: all 0.3s;
+
+  /* Purple line at top — hidden by default */
+  border-top: 3px solid transparent;
+}
+
+/* Card on hover */
+.topic-card:hover {
+  border-top-color: var(--purple);
+  transform: translateY(-6px);
+  box-shadow: 0 16px 40px rgba(168, 85, 247, 0.12);
+}
+
+/* Emoji icon */
+.topic-icon {
+  font-size: 2.2rem;
+  margin-bottom: 0.5rem;
+}
+
+/* Card title */
+.topic-card h3 {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--white);
+}
+
+/* Card description */
+.topic-card p {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.6;
+}
+
+/* ============================================
+   BLOG SECTION
+   ============================================ */
+
+.blog {
+  padding: 7rem 5%;
+  background: var(--bg);
+}
+
+/* Grid of blog cards */
+.blog-grid {
+  display: grid;
+  /* 2 columns on desktop */
+  grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+  gap: 2rem;
+}
+
+/* Individual blog card */
+.blog-card {
+  display: flex;
+  flex-direction: column;
+  background: var(--surface);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  text-decoration: none;
+  color: var(--white);
+  overflow: hidden;
+  transition: all 0.3s;
+}
+
+/* Card hover effect */
+.blog-card:hover {
+  transform: translateY(-6px);
+  border-color: var(--purple);
+  box-shadow: 0 20px 50px rgba(168, 85, 247, 0.1);
+}
+
+/* Image container at top of card */
+.blog-card-img {
+  width: 100%;
+  height: 220px;
+  overflow: hidden;
+  background: var(--surface2);
+}
+
+/* The actual image */
+.blog-card-img img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 0.4s;
+}
+
+/* Image zooms in on hover */
+.blog-card:hover .blog-card-img img {
+  transform: scale(1.05);
+}
+
+/* Card text content area */
+.blog-card-body {
+  display: flex;
+  flex-direction: column;
+  gap: 0.8rem;
+  padding: 1.8rem;
+  flex: 1;
+}
+
+/* Category tag — e.g. "Telescope" */
+.blog-tag {
+  font-family: var(--font-head);
+  font-size: 0.72rem;
+  color: var(--gold);
+  background: var(--gold-dim);
+  border: 1px solid rgba(245, 158, 11, 0.3);
+  padding: 4px 12px;
+  border-radius: 3px;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  width: fit-content;
+}
+
+/* Article title */
+.blog-card h3 {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  line-height: 1.3;
+  color: var(--white);
+}
+
+/* Article preview text */
+.blog-card p {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  line-height: 1.7;
+  flex: 1;
+}
+
+/* Read article link at bottom */
+.blog-read {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--purple);
+  letter-spacing: 0.05em;
+  margin-top: 0.5rem;
+  transition: letter-spacing 0.2s;
+}
+
+/* Arrow moves on hover */
+.blog-card:hover .blog-read {
+  letter-spacing: 0.1em;
+}
+
+/* ============================================
+   ABOUT SECTION
+   ============================================ */
+
+.about {
+  padding: 7rem 5%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+
+  /* Two columns — text left, card right */
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 5rem;
+  align-items: center;
+}
+
+/* Left side text */
+.about-text {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Highlighted name in title */
+.highlight {
+  color: var(--purple);
+}
+
+/* About paragraphs */
+.about-para {
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.8;
+}
+
+/* Skills tags row */
+.about-tags {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  margin-top: 0.5rem;
+}
+
+/* Individual skill tag */
+.tag {
+  font-family: var(--font-head);
+  font-size: 0.75rem;
+  padding: 5px 14px;
+  border: 1px solid var(--border);
+  border-radius: 4px;
+  color: var(--purple);
+  background: var(--purple-dim);
+  letter-spacing: 0.05em;
+}
+
+/* Right side card */
+.about-card {
+  background: var(--surface2);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 2.5rem;
+}
+
+/* Card header */
+.about-card-title {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--purple);
+  letter-spacing: 0.1em;
+  margin-bottom: 2rem;
+  padding-bottom: 1rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Timeline container */
+.timeline {
+  display: flex;
+  flex-direction: column;
+  gap: 1.5rem;
+}
+
+/* Single timeline row */
+.timeline-item {
+  display: flex;
+  gap: 1rem;
+  align-items: flex-start;
+}
+
+/* Glowing dot */
+.timeline-dot {
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--purple);
+  box-shadow: 0 0 10px var(--purple);
+  margin-top: 5px;
+  flex-shrink: 0;
+}
+
+/* Timeline text */
+.timeline-content {
+  display: flex;
+  flex-direction: column;
+  gap: 0.3rem;
+}
+
+.timeline-content strong {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  font-weight: 700;
+  color: var(--white);
+}
+
+.timeline-content span {
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ============================================
+   FOOTER
+   ============================================ */
+
+footer {
+  padding: 2.5rem 5%;
+  background: var(--surface);
+  border-top: 1px solid var(--border);
+
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  flex-wrap: wrap;
+  gap: 1rem;
+}
+
+/* Blog name */
+.footer-logo {
+  font-family: var(--font-head);
+  font-size: var(--text-lg);
+  font-weight: 700;
+  color: var(--purple);
+}
+
+/* Middle text */
+.footer-mid {
+  font-size: var(--text-sm);
+  color: var(--muted);
+  text-align: center;
+}
+
+/* Right credit */
+.footer-credit {
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  color: var(--muted);
+}
+
+/* ============================================
+   ARTICLE PAGE STYLES
+   Used by all 6 article pages
+   ============================================ */
+
+/* Big hero image at top of article */
+.article-hero {
+  position: relative;
+  width: 100%;
+  height: 70vh;
+  overflow: hidden;
+}
+
+/* Hero image fills the container */
+.article-hero img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: center;
+  filter: brightness(0.5);
+}
+
+/* Title overlay on top of hero image */
+.article-hero-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 3rem 5%;
+
+  /* Gradient so text is readable over image */
+  background: linear-gradient(transparent, rgba(5,4,15,0.95));
+
+  display: flex;
+  flex-direction: column;
+  gap: 1rem;
+}
+
+/* Article main title */
+.article-hero-overlay h1 {
+  font-family: var(--font-head);
+  font-size: clamp(1.8rem, 4vw, 3.5rem);
+  font-weight: 700;
+  letter-spacing: -0.02em;
+  line-height: 1.1;
+  color: var(--white);
+  max-width: 800px;
+}
+
+/* Article content area */
+.article-body {
+  max-width: 780px;
+  margin: 0 auto;
+  padding: 5rem 5% 7rem;
+
+  display: flex;
+  flex-direction: column;
+  gap: 1.8rem;
+}
+
+/* Big intro paragraph */
+.article-intro {
+  font-size: var(--text-lg);
+  color: var(--white);
+  line-height: 1.8;
+  font-style: italic;
+  padding-bottom: 1.8rem;
+  border-bottom: 1px solid var(--border);
+}
+
+/* Section headings inside article */
+.article-body h2 {
+  font-family: var(--font-head);
+  font-size: var(--text-xl);
+  font-weight: 700;
+  color: var(--white);
+  margin-top: 1rem;
+  padding-left: 1rem;
+
+  /* Purple left border */
+  border-left: 3px solid var(--purple);
+}
+
+/* Regular paragraphs */
+.article-body p {
+  color: var(--muted);
+  font-size: var(--text-base);
+  line-height: 1.9;
+}
+
+/* Image inside article */
+.article-img {
+  margin: 1rem 0;
+  border-radius: 8px;
+  overflow: hidden;
+  border: 1px solid var(--border);
+}
+
+.article-img img {
+  width: 100%;
+  height: 400px;
+  object-fit: cover;
+  display: block;
+}
+
+/* Image caption */
+.img-caption {
+  padding: 1rem 1.2rem;
+  background: var(--surface);
+  font-size: var(--text-sm) !important;
+  color: var(--muted) !important;
+  font-style: italic;
+  line-height: 1.6 !important;
+}
+
+/* Back to blog button */
+.back-btn {
+  display: inline-block;
+  margin-top: 2rem;
+  padding: 0.9rem 2rem;
+  background: var(--purple-dim);
+  border: 1px solid var(--purple);
+  color: var(--purple);
+  font-family: var(--font-head);
+  font-size: var(--text-sm);
+  letter-spacing: 0.08em;
+  text-decoration: none;
+  border-radius: 4px;
+  transition: all 0.25s;
+  width: fit-content;
+}
+
+.back-btn:hover {
+  background: var(--purple);
+  color: var(--bg);
+}
